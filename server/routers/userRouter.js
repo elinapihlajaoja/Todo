@@ -1,6 +1,6 @@
 import {pool} from '../helper/db.js'
 import {Router} from 'express'
-import {hash} from 'bcrypt'
+import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 
 const {sign} = jwt
@@ -15,7 +15,7 @@ router.post('/signup', (req,res,next) => {
         return next(error)
     }
 
-    hash(user.password, 10, (err, hashedPassword) => {
+    bcrypt.hash(user.password, 10, (err, hashedPassword) => {
         if (err) return next(err)
         
         pool.query('INSERT INTO account (email, password) VALUES ($1, $2) RETURNING *',
@@ -47,7 +47,7 @@ router.post('/signin', (req,res,next) => {
 
         const dbUser = result.rows[0]
 
-        compare(user.password, dbUser.password, (err, isMatch) => {
+        bcrypt.compare(user.password, dbUser.password, (err, isMatch) => {
             if (err) return next(err)
 
             if (!isMatch) {
@@ -57,7 +57,7 @@ router.post('/signin', (req,res,next) => {
             }
         })
 
-        const token = sign({user: dbUser.email}, process.env.JWT_SECRET)
+        const token = sign({user: dbUser.email}, process.env.JWT_SECRET_KEY)
         res.status(200).json({
             id: dbUser.id,
             email: dbUser.email,

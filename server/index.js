@@ -10,15 +10,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({extended: false}))
-console.log('Server starting, will listen on port', port)   // <--- startup log
-
-// debug logger - logs method, path, headers and body for each request
-app.use((req, res, next) => {
-    console.log(`${new Date().toISOString()} ${req.method} ${req.originalUrl}`);
-    console.log('Authorization header:', req.headers.authorization);
-    console.log('Request body:', req.body);
-    next();
-});
+console.log('Server starting, will listen on port', port)   
 
 app.use('/', todoRouter)
 app.use('/user', userRouter)
@@ -27,6 +19,7 @@ app.listen(port)
 
 
 app.use((err,req,res,next) => {
+    console.error(err)
     const statusCode = err.status || 500
     res.status(statusCode).json({
         error: {

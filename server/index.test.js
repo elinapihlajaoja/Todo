@@ -33,7 +33,7 @@ describe("Testing basic database functionality", () => {
         })
         const data = await response.json()
         console.log("POST /create response status:", response.status)
-        console.log("xxx response Data:", data)
+        console.log("response Data:", data)
         expect(response.status).to.equal(201)
         expect(data).to.include.all.keys(["id", "description"])
         expect(data.description).to.equal(newTask.description)

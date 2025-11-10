@@ -13,11 +13,11 @@ create table account (
 );
 
 insert into task (description) values
-('zz Complete the project documentation'),
-('zzReview the code changes'),
-('zzPrepare for the team meeting'),
-('zzUpdate the project timeline'),
-('zzTest the new features'),
-('zzFix the reported bugs'),
-('zzDeploy the application to production'),
-('zzConduct a code review with peers');
+('Complete the project documentation'),
+('Review the code changes'),
+('Prepare for the team meeting'),
+('Update the project timeline'),
+('Test the new features'),
+('Fix the reported bugs'),
+('Deploy the application to production'),
+('Conduct a code review with peers');
